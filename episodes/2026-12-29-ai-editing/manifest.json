@@ -1,8 +1,16 @@
 {
   "title": "国产 AI 剪辑，它来了",
-  "source": "https://github.com/cheeryeee/youiz-materials/tree/finished/20261229-ai-editing-v3/productions/FINAL-20261229-ai-editing-v3",
+  "source": "https://github.com/cheeryeee/youiz-videos/releases/tag/2026-12-29-ai-editing",
+  "originalSource": "https://github.com/cheeryeee/youiz-materials/tree/finished/20261229-ai-editing-v3/productions/FINAL-20261229-ai-editing-v3",
+  "releaseTag": "2026-12-29-ai-editing",
+  "filename": "AI-Editing-V3-Full-HD.mp4",
+  "downloadUrl": "https://github.com/cheeryeee/youiz-videos/releases/download/2026-12-29-ai-editing/AI-Editing-V3-Full-HD.mp4",
   "seconds": 422.6,
   "version": 3,
   "bytes": 208724761,
-  "sha256": "6a2b3e087aa08059265041d9be6994c252bc976c2a816d4efa217e71717cba5e"
+  "sha256": "6a2b3e087aa08059265041d9be6994c252bc976c2a816d4efa217e71717cba5e",
+  "recoveryVerification": {
+    "status": "pending",
+    "note": "GitHub Release API 回读的资产大小与 SHA-256 digest 已与本地清单一致；独立下载回读仍待完成。"
+  }
 }
