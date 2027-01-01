@@ -1,23 +1,32 @@
 {
   "title": "别急着买 Flova Koda！我用国产 AI 做了个会自己改视频的剪辑师",
-  "source": "",
+  "source": "https://github.com/cheeryeee/youiz-videos/releases/tag/2027-01-01-minimax-motion",
+  "releaseTag": "2027-01-01-minimax-motion",
   "seconds": 374.6,
   "frames": 11238,
   "files": [
     {
       "name": "Relay-重渲染终版.mp4",
+      "remoteAssetName": "Relay-.mp4",
       "bytes": 434225863,
-      "sha256": "ab1f114597c63ec607a62ed877033f57853a865bbbb404679d1dd543a8420ec4"
+      "sha256": "ab1f114597c63ec607a62ed877033f57853a865bbbb404679d1dd543a8420ec4",
+      "downloadUrl": "https://github.com/cheeryeee/youiz-videos/releases/download/2027-01-01-minimax-motion/Relay-.mp4"
     },
     {
       "name": "Youiz-3x4.jpg",
       "bytes": 2415944,
-      "sha256": "24967113f37c6fc22864c9722170efd86e4d511ec6fb55e7bc6bd0baf3405ac5"
+      "sha256": "24967113f37c6fc22864c9722170efd86e4d511ec6fb55e7bc6bd0baf3405ac5",
+      "downloadUrl": "https://github.com/cheeryeee/youiz-videos/releases/download/2027-01-01-minimax-motion/Youiz-3x4.jpg"
     },
     {
       "name": "Youiz-4x3.jpg",
       "bytes": 2430323,
-      "sha256": "ad612fa805d28ac405c934ffe18818c847ccd571f1ef8f5775d176cb2be9c98d"
+      "sha256": "ad612fa805d28ac405c934ffe18818c847ccd571f1ef8f5775d176cb2be9c98d",
+      "downloadUrl": "https://github.com/cheeryeee/youiz-videos/releases/download/2027-01-01-minimax-motion/Youiz-4x3.jpg"
     }
-  ]
+  ],
+  "recoveryVerification": {
+    "status": "pending",
+    "note": "GitHub Release API 回读的资产大小与 SHA-256 digest 已与本地清单一致；独立下载回读仍待完成。"
+  }
 }
