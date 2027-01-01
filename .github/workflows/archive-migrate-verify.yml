@@ -1,0 +1,43 @@
+name: archive-migrate-verify
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify existing releases and migrate WorkBuddy
+        env:
+          GH_TOKEN: \${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verify/existing/2027 verify/existing/1229 verify/old/1214 verify/old/1213 verify/new/1214 verify/new/1213
+          check_file() {
+            file="$1"; expected_bytes="$2"; expected_sha="$3"
+            actual_bytes=$(stat -c '%s' "$file")
+            actual_sha=$(sha256sum "$file" | awk '{print $1}')
+            echo "CHECK file=$file bytes=$actual_bytes sha256=$actual_sha"
+            test "$actual_bytes" = "$expected_bytes"
+            test "$actual_sha" = "$expected_sha"
+          }
+          gh release download 2027-01-01-minimax-motion -R cheeryeee/youiz-videos -D verify/existing/2027 -p 'Relay-.mp4' -p 'Youiz-3x4.jpg' -p 'Youiz-4x3.jpg'
+          check_file verify/existing/2027/Relay-.mp4 434225863 ab1f114597c63ec607a62ed877033f57853a865bbbb404679d1dd543a8420ec4
+          check_file verify/existing/2027/Youiz-3x4.jpg 2415944 24967113f37c6fc22864c9722170efd86e4d511ec6fb55e7bc6bd0baf3405ac5
+          check_file verify/existing/2027/Youiz-4x3.jpg 2430323 ad612fa805d28ac405c934ffe18818c847ccd571f1ef8f5775d176cb2be9c98d
+          gh release download 2026-12-29-ai-editing -R cheeryeee/youiz-videos -D verify/existing/1229 -p 'AI-Editing-V3-Full-HD.mp4'
+          check_file verify/existing/1229/AI-Editing-V3-Full-HD.mp4 208724761 6a2b3e087aa08059265041d9be6994c252bc976c2a816d4efa217e71717cba5e
+          gh release download materials-2026-12-14 -R cheeryeee/youiz-materials -D verify/old/1214 -p 'WorkBuddy-tutorial-screenfocus-1080p.mp4'
+          check_file verify/old/1214/WorkBuddy-tutorial-screenfocus-1080p.mp4 56235368 f60a6def7c983aa4bd92684ff99e643e2cb4fa9676209c7265b13bebf2fa17aa
+          gh release download materials-2026-12-13 -R cheeryeee/youiz-materials -D verify/old/1213 -p 'WorkBuddy-.-1080p-.mp4'
+          check_file verify/old/1213/WorkBuddy-.-1080p-.mp4 148187197 f96544de17e6e8ab58429eb380bd6d345c186a3172e7763480391de84196815a
+          gh release view 2026-12-14-workbuddy-v3 -R cheeryeee/youiz-videos >/dev/null 2>&1 || gh release create 2026-12-14-workbuddy-v3 -R cheeryeee/youiz-videos --title 'WorkBuddy 完整教程 · 录屏聚焦版' --notes '正式成片归档。源自公开旧库 Release；迁移前后均按 SHA-256 核验。'
+          gh release upload 2026-12-14-workbuddy-v3 -R cheeryeee/youiz-videos verify/old/1214/WorkBuddy-tutorial-screenfocus-1080p.mp4 --clobber
+          gh release view 2026-12-13-workbuddy-v2 -R cheeryeee/youiz-videos >/dev/null 2>&1 || gh release create 2026-12-13-workbuddy-v2 -R cheeryeee/youiz-videos --title 'WorkBuddy 完整教程 · 修订版' --notes '正式成片归档。源自公开旧库 Release；迁移前后均按 SHA-256 核验。'
+          gh release upload 2026-12-13-workbuddy-v2 -R cheeryeee/youiz-videos verify/old/1213/WorkBuddy-.-1080p-.mp4 --clobber
+          gh release download 2026-12-14-workbuddy-v3 -R cheeryeee/youiz-videos -D verify/new/1214 -p 'WorkBuddy-tutorial-screenfocus-1080p.mp4'
+          check_file verify/new/1214/WorkBuddy-tutorial-screenfocus-1080p.mp4 56235368 f60a6def7c983aa4bd92684ff99e643e2cb4fa9676209c7265b13bebf2fa17aa
+          gh release download 2026-12-13-workbuddy-v2 -R cheeryeee/youiz-videos -D verify/new/1213 -p 'WorkBuddy-.-1080p-.mp4'
+          check_file verify/new/1213/WorkBuddy-.-1080p-.mp4 148187197 f96544de17e6e8ab58429eb380bd6d345c186a3172e7763480391de84196815a
+          echo ALL_6_ASSETS_RECOVERY_VERIFIED
